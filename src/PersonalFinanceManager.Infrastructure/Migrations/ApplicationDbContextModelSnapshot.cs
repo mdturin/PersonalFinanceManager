@@ -150,9 +150,6 @@ namespace PersonalFinanceManager.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Color")
-                        .HasColumnType("TEXT");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
@@ -168,14 +165,12 @@ namespace PersonalFinanceManager.Infrastructure.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Icon")
-                        .HasColumnType("TEXT");
-
                     b.Property<bool>("IncludeInNetWorth")
                         .HasColumnType("INTEGER");
 
-                    b.Property<decimal>("InitialBalance")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<string>("Institution")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("INTEGER");
