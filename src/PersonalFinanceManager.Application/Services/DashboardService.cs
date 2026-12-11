@@ -179,18 +179,14 @@ public class DashboardService(ApplicationDbContext Context) : IDashboardService
         var transactions = Context.Transactions
             .Where(t => t.UserId == userId && t.Date >= startDate && t.Date < endDate);
 
-        var incomeTotalAmountTask = transactions
+        // A DbContext runs one query at a time, so these are awaited in turn.
+        var incomeTotalAmount = await transactions
             .Where(t => t.Type == TransactionType.Income)
             .SumAsync(t => t.Amount);
 
-        var expenseTotalAmountTask = transactions
+        var expenseTotalAmount = await transactions
             .Where(t => t.Type == TransactionType.Expense)
             .SumAsync(t => t.Amount);
-
-        await Task.WhenAll(incomeTotalAmountTask, expenseTotalAmountTask);
-
-        var incomeTotalAmount = incomeTotalAmountTask.Result;
-        var expenseTotalAmount = expenseTotalAmountTask.Result;
 
         return
         [
