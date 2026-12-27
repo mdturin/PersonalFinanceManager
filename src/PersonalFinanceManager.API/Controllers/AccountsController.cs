@@ -33,15 +33,16 @@ public class AccountsController : ControllerBase
         banglaBdt.NumberFormat.CurrencySymbol = "৳";
         banglaBdt.NumberFormat.CurrencyPositivePattern = 2;
 
-        var taskList = new[]
+        // One DbContext runs one query at a time, so these must not overlap.
+        var metrics = new[]
         {
-            GetTotalBalanceMetric(banglaBdt),
-            GetMonthlyCashFlowMetric(banglaBdt),
-            GetCreditUtilizationMetric(),
-            GetConnectedInstitutions()
+            await GetTotalBalanceMetric(banglaBdt),
+            await GetMonthlyCashFlowMetric(banglaBdt),
+            await GetCreditUtilizationMetric(),
+            await GetConnectedInstitutions()
         };
 
-        return Ok(await Task.WhenAll(taskList));
+        return Ok(metrics);
     }
 
     private async Task<MetricModel> GetConnectedInstitutions()
